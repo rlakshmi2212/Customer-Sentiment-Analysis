@@ -12,7 +12,7 @@ nltk.download('omw-1.4', quiet=True)
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
-# Load trained model and encoders
+# Load model and encoders
 model = pickle.load(open("best_model.pkl", "rb"))
 tfidf = pickle.load(open("tfidf.pkl", "rb"))
 encoder = pickle.load(open("label_encoder.pkl", "rb"))
@@ -22,7 +22,6 @@ lemmatizer = WordNetLemmatizer()
 
 def clean_text(text):
     text = str(text).lower()
-
     text = re.sub(r"http\S+", "", text)
     text = re.sub(r"[^a-zA-Z\s]", "", text)
 
@@ -37,10 +36,7 @@ def clean_text(text):
     return " ".join(words)
 
 st.title("🛍️ Customer Review Sentiment Analysis")
-
-st.write(
-    "Analyze customer reviews using NLP and Machine Learning."
-)
+st.write("Analyze customer reviews using NLP and Machine Learning.")
 
 review = st.text_area("Enter Customer Review")
 
@@ -51,11 +47,16 @@ if st.button("Predict"):
 
     else:
         cleaned = clean_text(review)
-
         vector = tfidf.transform([cleaned])
         prediction = model.predict(vector)
 
         sentiment = encoder.inverse_transform(prediction)[0]
+
+        # Debug information
+        st.write("Cleaned review:", cleaned)
+        st.write("Debug prediction:", prediction)
+        st.write("Debug sentiment:", sentiment)
+        st.write("Available labels:", encoder.classes_)
 
         if sentiment == "Positive":
             st.success(f"😊 {sentiment}")
