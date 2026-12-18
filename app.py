@@ -16,7 +16,8 @@ tfidf = pickle.load(
 encoder = pickle.load(
     open("label_encoder.pkl","rb")
 )
-
+import nltk
+nltk.download('stopwords')
 stop_words = set(
     stopwords.words('english')
 )
