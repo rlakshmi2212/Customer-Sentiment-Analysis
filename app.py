@@ -52,11 +52,7 @@ if st.button("Predict"):
 
         sentiment = encoder.inverse_transform(prediction)[0]
 
-        # Debug information
-        st.write("Cleaned review:", cleaned)
-        st.write("Debug prediction:", prediction)
-        st.write("Debug sentiment:", sentiment)
-        st.write("Available labels:", encoder.classes_)
+       
 
         if sentiment == "Positive":
             st.success(f"😊 {sentiment}")
